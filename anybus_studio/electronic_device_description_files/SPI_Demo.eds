@@ -1,0 +1,225 @@
+[File]
+    DescText = "SPI Demo EDS file";
+    CreateDate = 12-04-2026;
+    CreateTime = 07:33:50;
+    ModDate = 12-04-2026;
+    ModTime = 07:33:50;
+    Revision = 1.1;
+    1_IOC_Details_License = 0xC1BCE51C;
+
+[Device]
+    VendCode = 90;
+    VendName = "HMS Industrial Networks";
+    ProdType = 43;
+    ProdTypeStr = "Generic Device";
+    ProdCode = 109;
+    MajRev = 1;
+    MinRev = 1;
+    ProdName = "SPI Demo";
+
+[Device Classification]
+    Class1 = EtherNetIP;
+
+[Params]
+    Param1 =
+        0,
+        ,,
+        0x0000,
+        0xC7, 2,
+        "Control",
+        "",
+        "",
+        0,65535,4369,
+        ,,,,
+        ,,,,
+        ;
+    Param2 =
+        0,
+        ,,
+        0x0000,
+        0xC7, 2,
+        "Reference Speed",
+        "",
+        "",
+        0,65535,0,
+        ,,,,
+        ,,,,
+        ;
+    Param3 =
+        0,
+        ,,
+        0x0010,
+        0xC7, 2,
+        "Status",
+        "",
+        "",
+        0,65535,0,
+        ,,,,
+        ,,,,
+        ;
+    Param4 =
+        0,
+        ,,
+        0x0010,
+        0xC7, 2,
+        "Actual Speed",
+        "",
+        "",
+        0,65535,0,
+        ,,,,
+        ,,,,
+        ;
+    Param5 =
+        0,
+        ,,
+        0x0000,
+        0xC8, 4,
+        "RPI",
+        "us",
+        "",
+        1000,3200000,10000,
+        ,,,,
+        ,,,,
+        ;
+    Param6 =
+        0,
+        6, "20 64 24 00 30 01",
+        0x0010,
+        0xC7, 2,
+        "Motor revision",
+        "",
+        "",
+        0,65535,1,
+        ,,,,
+        ,,,,
+        ;
+    Param7 =
+        0,
+        6, "20 64 24 01 30 01",
+        0x0010,
+        0xC7, 2,
+        "Voltage",
+        "",
+        "",
+        0,65535,0,
+        ,,,,
+        ,,,,
+        ;
+    Param8 =
+        0,
+        6, "20 64 24 01 30 02",
+        0x0000,
+        0xC7, 2,
+        "Min Speed",
+        "",
+        "",
+        0,65535,10,
+        ,,,,
+        ,,,,
+        ;
+    Param9 =
+        0,
+        6, "20 64 24 01 30 03",
+        0x0000,
+        0xC7, 2,
+        "Max Speed",
+        "",
+        "",
+        0,65535,10000,
+        ,,,,
+        ,,,,
+        ;
+
+[Assembly]
+    Assem100 =
+        "Control",
+        "20 04 24 64 30 03",
+        4,
+        0x0000,
+        ,,
+        16,Param1,
+        16,Param2;
+    Assem101 =
+        "Status",
+        "20 04 24 65 30 03",
+        4,
+        0x0000,
+        ,,
+        16,Param3,
+        16,Param4;
+
+[Connection Manager]
+    Connection1 =
+        0x04010002,
+        0x44640405,
+        Param5, 4, Assem100,
+        Param5, 4, Assem101,
+        ,,
+        ,,
+        "IO data",
+        "",
+        "20 04 2C 64 2C 65";
+
+[Capacity]
+    MaxIOConnections = 4;
+    MaxMsgConnections = 6;
+    TSpec1 = TxRx, 2, 5000;
+    TSpec2 = TxRx, 1448, 3000;
+
+[Ethernet Link Class]
+    Object_Name = "Ethernet Link Object";
+    Object_Class_Code = 0xF6;
+    Revision = 4;
+    MaxInst = 2;
+    Number_Of_Static_Instances = 2;
+    Max_Number_Of_Dynamic_Instances = 0;
+    InterfaceLabel1 = "Port 1";
+    InterfaceLabel2 = "Port 2";
+    InterfaceType1 = 2;
+    InterfaceType2 = 2;
+
+[QoS Class]
+    Object_Name = "QoS Object";
+    Object_Class_Code = 0x48;
+    Revision = 1;
+    MaxInst = 1;
+    Number_Of_Static_Instances = 1;
+    Max_Number_Of_Dynamic_Instances = 0;
+    Class_Attributes = 1;
+    Instance_Attributes = 1, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15;
+    Class_Services = {0x0E,*};
+    Instance_Services = {0x0E,*}, {0x10,*};
+
+[LLDP Management Class]
+    Object_Name = "LLDP Management Object";
+    Object_Class_Code = 0x109;
+    Revision = 1;
+    MaxInst = 1;
+    Number_Of_Static_Instances = 1;
+    Max_Number_Of_Dynamic_Instances = 0;
+    Instance_Attributes = 1, 2, 3, 4, 5;
+    Instance_Services = {0x0E,*}, {0x10, 1, 2, 3};
+
+[LLDP Data Table Class]
+    Object_Name = "LLDP Data Table Object";
+    Object_Class_Code = 0x10A;
+    Revision = 1;
+    MaxInst = 48;
+    Number_Of_Static_Instances = 0;
+    Max_Number_Of_Dynamic_Instances = 48;
+    Class_Attributes = 2, 3;
+    Instance_Attributes = 1, 2, 3, 4, 5, 6, 7, 8, 9;
+    Class_Services = {0x0E,*}, 0x11;
+    Instance_Services = {0x0E,*};
+
+[Class100_Vendor90]
+    Revision = 1;
+    MaxInst = 1;
+    Number_Of_Static_Instances = 1;
+    Max_Number_Of_Dynamic_Instances = 0;
+    Class_Attributes = 1;
+    Instance_Attributes = 1, 2, 3;
+    Class_Services = {0x0E,*};
+    Instance_Services = {0x0E,*}, {0x10, 2, 3};
+    Object_Name = "Motor";
+    Object_Class_Code = 0x0064;

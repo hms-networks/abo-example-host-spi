@@ -1,0 +1,989 @@
+{
+  "schemaVersion": "0.2",
+  "oneFirmwareVersion": "0.3.1",
+  "deviceConfigurationVersion": "1.0.1",
+  "configuration": {
+    "parameters": {
+      "constant": {
+        "0x0005": {
+          "name": "CONF Device ID",
+          "dataType": "UINT16",
+          "default": 38
+        },
+        "0x0006": {
+          "name": "CONF Vendor ID",
+          "dataType": "UINT16",
+          "default": 268
+        },
+        "0x0007": {
+          "name": "CONF Device Type",
+          "dataType": "STRING",
+          "default": "ONE EVK SPI Demo"
+        },
+        "0x0008": {
+          "name": "Profinet Vendor ID",
+          "dataType": "UINT16",
+          "default": 268
+        },
+        "0x0009": {
+          "name": "Profinet Order ID",
+          "dataType": "STRING",
+          "default": "My Order Number"
+        },
+        "0x000A": {
+          "name": "Profinet Hardware Revision",
+          "dataType": "UINT16",
+          "default": 0
+        },
+        "0x000B": {
+          "name": "Profinet Software Revision",
+          "dataType": "UINT32",
+          "default": 256
+        },
+        "0x000C": {
+          "name": "Profinet Revision Counter",
+          "dataType": "UINT16",
+          "default": 0
+        },
+        "0x000D": {
+          "name": "Profinet Profile ID",
+          "dataType": "UINT16",
+          "default": 0
+        },
+        "0x000E": {
+          "name": "Profinet Profile Specific Type",
+          "dataType": "UINT16",
+          "default": 0
+        },
+        "0x0010": {
+          "name": "Enable SHICP",
+          "dataType": "UINT8",
+          "default": 1
+        },
+        "0x0011": {
+          "name": "StatusDataSet",
+          "dataType": "Dataset",
+          "dataset": [
+            "parameters/spi/0x0000",
+            "parameters/spi/0x0001"
+          ]
+        },
+        "0x0012": {
+          "name": "ControlDataSet",
+          "dataType": "Dataset",
+          "dataset": [
+            "parameters/spi/0x0002",
+            "parameters/spi/0x0003"
+          ]
+        },
+        "0x0013": {
+          "name": "Vendor ID",
+          "dataType": "UINT16",
+          "default": 90
+        },
+        "0x0014": {
+          "name": "Device Type",
+          "dataType": "UINT16",
+          "default": 43
+        },
+        "0x0015": {
+          "name": "Product Code",
+          "dataType": "UINT16",
+          "default": 109
+        },
+        "0x0016": {
+          "name": "Revision",
+          "dataType": "UINT8",
+          "default": [
+            1,
+            1
+          ]
+        },
+        "0x0017": {
+          "name": "Product Name",
+          "dataType": "STRING",
+          "default": "SPI Demo"
+        },
+        "0x0018": {
+          "name": "Motor revision",
+          "dataType": "UINT16",
+          "default": 1
+        }
+      },
+      "nvs": {
+        "0x0000": {
+          "name": "NV Structure Version",
+          "dataType": "UINT32",
+          "properties": {
+            "read": false,
+            "write": false
+          },
+          "default": 1
+        },
+        "0x0001": {
+          "name": "IP address",
+          "dataType": "UINT32",
+          "properties": {
+            "configStartup": true
+          },
+          "default": 0
+        },
+        "0x0002": {
+          "name": "Subnet mask",
+          "dataType": "UINT32",
+          "properties": {
+            "configStartup": true
+          },
+          "default": 0
+        },
+        "0x0003": {
+          "name": "Gateway address",
+          "dataType": "UINT32",
+          "properties": {
+            "configStartup": true
+          },
+          "default": 0
+        },
+        "0x0004": {
+          "name": "DHCP",
+          "dataType": "UINT8",
+          "properties": {
+            "configStartup": true
+          },
+          "default": 1
+        },
+        "0x0005": {
+          "name": "ACD",
+          "dataType": "UINT8",
+          "properties": {
+            "configStartup": true
+          },
+          "default": 1
+        },
+        "0x0006": {
+          "name": "DNS server 1",
+          "dataType": "UINT32",
+          "properties": {
+            "configStartup": true
+          },
+          "default": 0
+        },
+        "0x0007": {
+          "name": "DNS server 2",
+          "dataType": "UINT32",
+          "properties": {
+            "configStartup": true
+          },
+          "default": 0
+        },
+        "0x0008": {
+          "name": "Domain name",
+          "dataType": "STRING",
+          "length": 48,
+          "properties": {
+            "configStartup": true
+          },
+          "default": ""
+        },
+        "0x0009": {
+          "name": "Host name",
+          "dataType": "STRING",
+          "length": 64,
+          "properties": {
+            "configStartup": true
+          },
+          "default": ""
+        },
+        "0x0010": {
+          "name": "PDPortDataCheck",
+          "dataType": "UINT32",
+          "length": 138,
+          "default": 0
+        },
+        "0x0011": {
+          "name": "PDPortDataAdjust",
+          "dataType": "UINT8",
+          "length": 20,
+          "default": 0
+        },
+        "0x0012": {
+          "name": "PDIRData",
+          "dataType": "UINT16",
+          "length": 248,
+          "default": 0
+        },
+        "0x0013": {
+          "name": "StationName",
+          "dataType": "UINT8",
+          "length": 241,
+          "default": 0
+        },
+        "0x0014": {
+          "name": "DHCPClientId",
+          "dataType": "UINT8",
+          "length": 22,
+          "default": 0
+        },
+        "0x0015": {
+          "name": "FSUData",
+          "dataType": "UINT8",
+          "length": 8,
+          "default": 0
+        },
+        "0x0016": {
+          "name": "MRPConfig",
+          "dataType": "UINT16",
+          "length": 134,
+          "default": 0
+        },
+        "0x0017": {
+          "name": "MRPCheckConfig",
+          "dataType": "UINT8",
+          "length": 20,
+          "default": 0
+        },
+        "0x0018": {
+          "name": "PDPortFODataCheck",
+          "dataType": "UINT8",
+          "length": 32,
+          "default": 0
+        },
+        "0x0019": {
+          "name": "PDPortFODataAdjust",
+          "dataType": "UINT8",
+          "length": 24,
+          "default": 0
+        },
+        "0x001A": {
+          "name": "PDSyncData0",
+          "dataType": "UINT16",
+          "length": 150,
+          "default": 0
+        },
+        "0x001B": {
+          "name": "PDIfaceAdjust",
+          "dataType": "UINT8",
+          "length": 8,
+          "default": 0
+        },
+        "0x001C": {
+          "name": "ARFSUData",
+          "dataType": "UINT8",
+          "length": 18,
+          "default": 0
+        },
+        "0x001D": {
+          "name": "SNMPSysContact",
+          "dataType": "UINT16",
+          "length": 128,
+          "default": 0
+        },
+        "0x001E": {
+          "name": "SNMPSysLocation",
+          "dataType": "UINT16",
+          "length": 128,
+          "default": 0
+        },
+        "0x001F": {
+          "name": "SNMPSysName",
+          "dataType": "UINT16",
+          "length": 128,
+          "default": 0
+        },
+        "0x0020": {
+          "name": "I&M1 Tag Function",
+          "dataType": "STRING",
+          "length": 32,
+          "default": ""
+        },
+        "0x0021": {
+          "name": "I&M1 Tag Location",
+          "dataType": "STRING",
+          "length": 22,
+          "default": ""
+        },
+        "0x0022": {
+          "name": "I&M2 Date",
+          "dataType": "STRING",
+          "length": 16,
+          "default": ""
+        },
+        "0x0023": {
+          "name": "I&M3 Descriptor",
+          "dataType": "STRING",
+          "length": 54,
+          "default": ""
+        },
+        "0x0030": {
+          "name": "EipTtl",
+          "dataType": "UINT8",
+          "default": 1
+        },
+        "0x0031": {
+          "name": "EipMulticastConfiguration",
+          "dataType": "UINT8",
+          "length": 8,
+          "default": 0
+        },
+        "0x0032": {
+          "name": "EipLastAcdConflict",
+          "dataType": "UINT8",
+          "length": 35,
+          "default": 0
+        },
+        "0x0033": {
+          "name": "EipQuickConnect",
+          "dataType": "UINT8",
+          "default": 0
+        },
+        "0x0034": {
+          "name": "EipEncapsulationInactivityTimeout",
+          "dataType": "UINT16",
+          "default": 120
+        },
+        "0x0035": {
+          "name": "EipQos8021QTagEnable",
+          "dataType": "UINT8",
+          "default": 0
+        },
+        "0x0036": {
+          "name": "EipQosDscpPtpEvent",
+          "dataType": "UINT8",
+          "default": 59
+        },
+        "0x0037": {
+          "name": "EipQosDscpPtpGeneral",
+          "dataType": "UINT8",
+          "default": 47
+        },
+        "0x0038": {
+          "name": "EipQosDscpUrgent",
+          "dataType": "UINT8",
+          "default": 55
+        },
+        "0x0039": {
+          "name": "EipQosDscpScheduled",
+          "dataType": "UINT8",
+          "default": 47
+        },
+        "0x003A": {
+          "name": "EipQosDscpHigh",
+          "dataType": "UINT8",
+          "default": 43
+        },
+        "0x003B": {
+          "name": "EipQosDscpLow",
+          "dataType": "UINT8",
+          "default": 31
+        },
+        "0x003C": {
+          "name": "EipQosDscpExplicit",
+          "dataType": "UINT8",
+          "default": 27
+        },
+        "0x003D": {
+          "name": "EipQosPcpPtpEvent",
+          "dataType": "UINT8",
+          "default": 7
+        },
+        "0x003E": {
+          "name": "EipQosPcpPtpGeneral",
+          "dataType": "UINT8",
+          "default": 5
+        },
+        "0x003F": {
+          "name": "EipQosPcpUrgent",
+          "dataType": "UINT8",
+          "default": 6
+        },
+        "0x0040": {
+          "name": "EipQosPcpScheduled",
+          "dataType": "UINT8",
+          "default": 5
+        },
+        "0x0041": {
+          "name": "EipQosPcpHigh",
+          "dataType": "UINT8",
+          "default": 5
+        },
+        "0x0042": {
+          "name": "EipQosPcpLow",
+          "dataType": "UINT8",
+          "default": 3
+        },
+        "0x0043": {
+          "name": "EipQosPcpExplicit",
+          "dataType": "UINT8",
+          "default": 3
+        },
+        "0x0044": {
+          "name": "EipLldpEnable",
+          "dataType": "UINT8",
+          "default": 7
+        },
+        "0x0045": {
+          "name": "EipLldpTxInterval",
+          "dataType": "UINT16",
+          "default": 30
+        },
+        "0x0046": {
+          "name": "EipLldpTxHold",
+          "dataType": "UINT8",
+          "default": 4
+        }
+      },
+      "builtIn": {
+        "0x0001": {
+          "name": "Serial number",
+          "dataType": "UINT32"
+        },
+        "0x0002": {
+          "name": "MAC address 1",
+          "dataType": "UINT8",
+          "length": 6
+        },
+        "0x0003": {
+          "name": "MAC address 2",
+          "dataType": "UINT8",
+          "length": 6
+        },
+        "0x0004": {
+          "name": "MAC address 3",
+          "dataType": "UINT8",
+          "length": 6
+        }
+      },
+      "spi": {
+        "0x0000": {
+          "name": "Status",
+          "dataType": "UINT16"
+        },
+        "0x0001": {
+          "name": "Actual Speed",
+          "dataType": "UINT16"
+        },
+        "0x0002": {
+          "name": "Control",
+          "dataType": "UINT16",
+          "properties": {
+            "read": false,
+            "write": true
+          },
+          "default": 4369
+        },
+        "0x0003": {
+          "name": "Reference Speed",
+          "dataType": "UINT16",
+          "properties": {
+            "read": false,
+            "write": true
+          },
+          "default": 0
+        },
+        "0x0007": {
+          "name": "Active protocol",
+          "dataType": "UINT8",
+          "default": 0,
+          "min": 0,
+          "max": 2
+        }
+      },
+      "hpar0": {
+        "0x0004": {
+          "name": "Min Speed",
+          "dataType": "UINT16",
+          "properties": {
+            "write": true,
+            "configStartup": true
+          },
+          "default": 10
+        },
+        "0x0005": {
+          "name": "Max Speed",
+          "dataType": "UINT16",
+          "properties": {
+            "write": true,
+            "configStartup": true
+          },
+          "default": 10000
+        },
+        "0x0006": {
+          "name": "Voltage",
+          "dataType": "UINT16"
+        }
+      }
+    },
+    "functionality": {
+      "enableShicp": "parameters/constant/0x0010",
+      "networkProtocol": "parameters/spi/0x0007",
+      "powerOnResetRequest": "0x00000000"
+    },
+    "ethernet": {
+      "configuration": {
+        "deviceMacAddress": "parameters/builtIn/0x0002",
+        "port1MacAddress": "parameters/builtIn/0x0003",
+        "port2MacAddress": "parameters/builtIn/0x0004"
+      }
+    },
+    "ipv4": {
+      "configuration": {
+        "ipAddress": "parameters/nvs/0x0001",
+        "subnetMask": "parameters/nvs/0x0002",
+        "gatewayAddress": "parameters/nvs/0x0003",
+        "dhcp": "parameters/nvs/0x0004",
+        "acd": "parameters/nvs/0x0005",
+        "dnsServer1": "parameters/nvs/0x0006",
+        "dnsServer2": "parameters/nvs/0x0007",
+        "domainName": "parameters/nvs/0x0008",
+        "hostName": "parameters/nvs/0x0009"
+      },
+      "hwIpFallback": null,
+      "actual": null
+    },
+    "hostInterface": {
+      "ioChannels": {
+        "input": {
+          "0": {
+            "dataset": "parameters/constant/0x0011"
+          }
+        },
+        "output": {
+          "1": {
+            "offlineAction": "default",
+            "dataset": "parameters/constant/0x0012"
+          }
+        }
+      },
+      "spi": {
+        "configuration": {
+          "role": "slave",
+          "clockPolarity": "activeHigh",
+          "clockPhase": "firstEdge",
+          "bitOrder": "msbFirst",
+          "frequency": 30000000,
+          "crcEnabled": true,
+          "sequenceSupervision": true,
+          "cycleTime": 50000,
+          "hostLossCycles": 8,
+          "acknowledgementCycles": 10,
+          "messageChannelArea": 64
+        },
+        "fromHost": [
+          "parameters/spi/0x0007"
+        ],
+        "ioChannelGroups": {
+          "input": [
+            [
+              "ioChannels/input/0"
+            ]
+          ],
+          "output": [
+            [
+              "ioChannels/output/1"
+            ]
+          ]
+        }
+      },
+      "messageChannels": {
+        "0": {
+          "link": "spi",
+          "streams": {
+            "1": {
+              "deviceReceiveBuffer": 568,
+              "hostReceiveBuffer": 564
+            },
+            "2": {
+              "deviceReceiveBuffer": 256,
+              "hostReceiveBuffer": 256
+            }
+          },
+          "deviceServices": {
+            "parameter": {
+              "stream": 1
+            }
+          },
+          "hostServices": {
+            "parameter": {
+              "stream": 2,
+              "groups": [
+                "hpar0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "networkProtocols": {
+      "profinet": {
+        "configuration": {
+          "deviceId": "parameters/constant/0x0005",
+          "vendorId": "parameters/constant/0x0006",
+          "deviceType": "parameters/constant/0x0007",
+          "pdPortDataCheck": "parameters/nvs/0x0010",
+          "pdPortDataAdjust": "parameters/nvs/0x0011",
+          "pdirData": "parameters/nvs/0x0012",
+          "stationName": "parameters/nvs/0x0013",
+          "dhcpClientId": "parameters/nvs/0x0014",
+          "fsuData": "parameters/nvs/0x0015",
+          "mrpConfiguration": "parameters/nvs/0x0016",
+          "mrpCheckConfiguration": "parameters/nvs/0x0017",
+          "pdPortFoDataCheck": "parameters/nvs/0x0018",
+          "pdPortFoDataAdjust": "parameters/nvs/0x0019",
+          "pdSyncData0": "parameters/nvs/0x001A",
+          "pdInterfaceAdjust": "parameters/nvs/0x001B",
+          "arFsuData": "parameters/nvs/0x001C",
+          "snmpSystemContact": "parameters/nvs/0x001D",
+          "snmpSystemLocation": "parameters/nvs/0x001E",
+          "snmpSystemName": "parameters/nvs/0x001F"
+        },
+        "deviceAccessPoints": [
+          "profinet/modules/0x80010000"
+        ],
+        "slots": {
+          "0": {
+            "placements": {
+              "profinet/modules/0x80010000": {
+                "pluggingRule": "fixed"
+              }
+            },
+            "description": {
+              "name": "DAP"
+            }
+          },
+          "1": {
+            "placements": {
+              "profinet/modules/0x00000001": {
+                "pluggingRule": "fixed"
+              }
+            },
+            "description": {
+              "name": "StatusSlot"
+            }
+          },
+          "2": {
+            "placements": {
+              "profinet/modules/0x00000002": {
+                "pluggingRule": "fixed"
+              }
+            },
+            "description": {
+              "name": "ControlSlot"
+            }
+          }
+        },
+        "modules": {
+          "0x80010000": {
+            "subslots": {
+              "0x0001": {
+                "placements": {
+                  "profinet/modules/0x80010000/submodules/0x00000001": {
+                    "pluggingRule": "fixed"
+                  }
+                },
+                "description": {
+                  "name": "DAP"
+                }
+              },
+              "0x8000": {
+                "placements": {
+                  "profinet/modules/0x80010000/submodules/0x00000002": {
+                    "pluggingRule": "fixed"
+                  }
+                },
+                "description": {
+                  "name": "Interface"
+                }
+              },
+              "0x8001": {
+                "placements": {
+                  "profinet/modules/0x80010000/submodules/0x00000003": {
+                    "pluggingRule": "fixed"
+                  }
+                },
+                "description": {
+                  "name": "Port 1"
+                }
+              },
+              "0x8002": {
+                "placements": {
+                  "profinet/modules/0x80010000/submodules/0x00000004": {
+                    "pluggingRule": "fixed"
+                  }
+                },
+                "description": {
+                  "name": "Port 2"
+                }
+              }
+            },
+            "submodules": {
+              "0x00000001": {
+                "identity": {
+                  "im0": {
+                    "vendorId": "parameters/constant/0x0008",
+                    "orderId": "parameters/constant/0x0009",
+                    "serialNumber": "parameters/builtIn/0x0001",
+                    "hardwareRevision": "parameters/constant/0x000A",
+                    "softwareRevision": "parameters/constant/0x000B",
+                    "revisionCounter": "parameters/constant/0x000C",
+                    "profileId": "parameters/constant/0x000D",
+                    "profileSpecificType": "parameters/constant/0x000E"
+                  },
+                  "im1": {
+                    "tagFunction": "parameters/nvs/0x0020",
+                    "tagLocation": "parameters/nvs/0x0021"
+                  },
+                  "im2": {
+                    "date": "parameters/nvs/0x0022"
+                  },
+                  "im3": {
+                    "descriptor": "parameters/nvs/0x0023"
+                  },
+                  "im4": {
+                    "signature": null
+                  },
+                  "im5": {
+                    "annotation": null,
+                    "orderId": null,
+                    "vendorId": null,
+                    "serialNumber": null,
+                    "hardwareRevision": null,
+                    "softwareRevision": null
+                  }
+                },
+                "imCarrier": [
+                  "submodule",
+                  "device"
+                ],
+                "inputIoChannel": null,
+                "outputIoChannel": null,
+                "parameterRecords": {},
+                "description": {
+                  "name": "DAP"
+                }
+              },
+              "0x00000002": {
+                "identity": null,
+                "imCarrier": [
+                  "none"
+                ],
+                "inputIoChannel": null,
+                "outputIoChannel": null,
+                "parameterRecords": {},
+                "description": {
+                  "name": "Interface"
+                }
+              },
+              "0x00000003": {
+                "identity": null,
+                "imCarrier": [
+                  "none"
+                ],
+                "inputIoChannel": null,
+                "outputIoChannel": null,
+                "parameterRecords": {},
+                "description": {
+                  "name": "Port 1"
+                }
+              },
+              "0x00000004": {
+                "identity": null,
+                "imCarrier": [
+                  "none"
+                ],
+                "inputIoChannel": null,
+                "outputIoChannel": null,
+                "parameterRecords": {},
+                "description": {
+                  "name": "Port 2"
+                }
+              }
+            },
+            "description": {
+              "name": "Device Access Point (DAP)",
+              "infoText": "Device Access Point (DAP)"
+            }
+          },
+          "0x00000001": {
+            "subslots": {
+              "0x0001": {
+                "placements": {
+                  "profinet/modules/0x00000001/submodules/0x00000001": {
+                    "pluggingRule": "fixed"
+                  }
+                },
+                "description": {
+                  "name": "StatusSubslot"
+                }
+              }
+            },
+            "submodules": {
+              "0x00000001": {
+                "identity": null,
+                "imCarrier": [
+                  "none"
+                ],
+                "inputIoChannel": "ioChannels/input/0",
+                "outputIoChannel": null,
+                "parameterRecords": {
+                  "0x0000": "parameters/hpar0/0x0006"
+                },
+                "description": {
+                  "name": "StatusSubmodule"
+                }
+              }
+            },
+            "description": {
+              "name": "StatusModule",
+              "infoText": "StatusModule"
+            }
+          },
+          "0x00000002": {
+            "subslots": {
+              "0x0001": {
+                "placements": {
+                  "profinet/modules/0x00000002/submodules/0x00000001": {
+                    "pluggingRule": "fixed"
+                  }
+                },
+                "description": {
+                  "name": "ControlSubslot"
+                }
+              }
+            },
+            "submodules": {
+              "0x00000001": {
+                "identity": null,
+                "imCarrier": [
+                  "none"
+                ],
+                "inputIoChannel": null,
+                "outputIoChannel": "ioChannels/output/1",
+                "parameterRecords": {
+                  "0x0000": "parameters/hpar0/0x0004",
+                  "0x0001": "parameters/hpar0/0x0005"
+                },
+                "description": {
+                  "name": "ControlSubmodule"
+                }
+              }
+            },
+            "description": {
+              "name": "ControlModule",
+              "infoText": "ControlModule"
+            }
+          }
+        },
+        "submoduleList": {}
+      },
+      "ethernetIp": {
+        "configuration": {
+          "ttl": "parameters/nvs/0x0030",
+          "multicastConfiguration": "parameters/nvs/0x0031",
+          "lastAcdConflict": "parameters/nvs/0x0032",
+          "quickConnect": "parameters/nvs/0x0033",
+          "encapsulationInactivityTimeout": "parameters/nvs/0x0034",
+          "tagEnable8021Q": "parameters/nvs/0x0035",
+          "dscpPtpEvent": "parameters/nvs/0x0036",
+          "dscpPtpGeneral": "parameters/nvs/0x0037",
+          "dscpUrgent": "parameters/nvs/0x0038",
+          "dscpScheduled": "parameters/nvs/0x0039",
+          "dscpHigh": "parameters/nvs/0x003A",
+          "dscpLow": "parameters/nvs/0x003B",
+          "dscpExplicit": "parameters/nvs/0x003C",
+          "pcpPtpEvent": "parameters/nvs/0x003D",
+          "pcpPtpGeneral": "parameters/nvs/0x003E",
+          "pcpUrgent": "parameters/nvs/0x003F",
+          "pcpScheduled": "parameters/nvs/0x0040",
+          "pcpHigh": "parameters/nvs/0x0041",
+          "pcpLow": "parameters/nvs/0x0042",
+          "pcpExplicit": "parameters/nvs/0x0043",
+          "lldpEnable": "parameters/nvs/0x0044",
+          "lldpTxInterval": "parameters/nvs/0x0045",
+          "lldpTxHold": "parameters/nvs/0x0046"
+        },
+        "assemblies": {
+          "0x0064": {
+            "name": "Control",
+            "ioChannel": "ioChannels/output/1",
+            "realTimeFormat": "run-idle"
+          },
+          "0x0065": {
+            "name": "Status",
+            "ioChannel": "ioChannels/input/0",
+            "realTimeFormat": "modeless"
+          }
+        },
+        "connections": [
+          {
+            "type": "exclusive-owner",
+            "name": "IO data",
+            "outputAssembly": "0x0064",
+            "inputAssembly": "0x0065"
+          }
+        ],
+        "classes": {
+          "0x0064": {
+            "name": "Motor",
+            "instances": {
+              "0x0000": {
+                "attributes": {
+                  "0x0001": "parameters/constant/0x0018"
+                }
+              },
+              "0x0001": {
+                "name": "Status",
+                "attributes": {
+                  "0x0001": "parameters/hpar0/0x0006",
+                  "0x0002": "parameters/hpar0/0x0004",
+                  "0x0003": "parameters/hpar0/0x0005"
+                }
+              }
+            }
+          }
+        },
+        "identity": {
+          "vendorId": "parameters/constant/0x0013",
+          "deviceType": "parameters/constant/0x0014",
+          "productCode": "parameters/constant/0x0015",
+          "revision": "parameters/constant/0x0016",
+          "serialNumber": "parameters/builtIn/0x0001",
+          "productName": "parameters/constant/0x0017"
+        }
+      }
+    }
+  },
+  "electronicDeviceDescription": {
+    "profinetGsdml": {
+      "pnioVersion": "V2.46",
+      "device": {
+        "vendorName": "HMS",
+        "infoText": "My Device Description",
+        "mainFamily": "General",
+        "productFamily": "ONE EVK SPI Demo",
+        "dnsCompatibleName": "anybus-one",
+        "graphic": null
+      },
+      "timing": {
+        "minDeviceInterval": 32
+      }
+    },
+    "ethernetIpEds": {
+      "device": {
+        "vendorName": "HMS Industrial Networks"
+      }
+    }
+  },
+  "artifacts": [
+    "mak",
+    "hiff",
+    "gsdml",
+    "json",
+    "keypair",
+    "signingTool",
+    "spiHeader",
+    "messageChannelHeader",
+    "eds",
+    "soc",
+    "elf"
+  ]
+}
