@@ -14,6 +14,7 @@
 #include "app_msgc.h"
 
 #include <stdio.h>
+#include <string.h>
 
 #include "abo_msgc_channel.h"
 #include "abo_spi_msgc.h"
@@ -110,13 +111,13 @@ static void WriteValue(DriveParameters_t* drive, const HostParameter_t* hostPara
    }
 }
 
-static uint8_t GetParameter(void* context,
-                            uint8_t object,
-                            uint8_t slot,
-                            uint16_t parameter,
-                            uint8_t* value,
-                            uint16_t maxSize,
-                            uint16_t* size)
+static uint16_t GetParameter(void* context,
+                             uint8_t object,
+                             uint8_t slot,
+                             uint16_t parameter,
+                             uint8_t* value,
+                             uint16_t maxSize,
+                             uint16_t* size)
 {
    const DriveParameters_t* drive = context;
    const HostParameter_t* hostParameter = FindHostParameter(object, slot, parameter);
@@ -142,12 +143,12 @@ static uint8_t GetParameter(void* context,
    return MSGC_PARAMETERSERVICE_STATUS_OK;
 }
 
-static uint8_t SetParameter(void* context,
-                            uint8_t object,
-                            uint8_t slot,
-                            uint16_t parameter,
-                            const uint8_t* value,
-                            uint16_t size)
+static uint16_t SetParameter(void* context,
+                             uint8_t object,
+                             uint8_t slot,
+                             uint16_t parameter,
+                             const uint8_t* value,
+                             uint16_t size)
 {
    DriveParameters_t* drive = context;
    const HostParameter_t* hostParameter = FindHostParameter(object, slot, parameter);
@@ -200,6 +201,7 @@ static const MSGC_Service_t* StartParameterServer(DriveParameters_t* drive)
 {
    ABO_PARAM_SERVER_Callbacks_t callbacks;
 
+   memset(&callbacks, 0, sizeof callbacks);
    callbacks.get = GetParameter;
    callbacks.set = SetParameter;
    callbacks.context = drive;
