@@ -3,7 +3,7 @@
 
 #define ABO_MSGC_CHANNEL          0u
 #define ABO_MSGC_LINK             1u
-#define ABO_MSGC_CONFIGURATION_ID 0x6B78D8F4u
+#define ABO_MSGC_CONFIGURATION_ID 0x94984EA2u
 
 #define ABO_MSGC_STREAM_LIST(X) \
    X(1u, 568u, 564u) \

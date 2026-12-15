@@ -261,7 +261,7 @@ static bool CheckConfiguration(ABO_MSGC_Check_t check)
          if (isNew)
          {
             fprintf(stderr, "Configuration ID mismatch: the device has 0x%08lX, this program was built for 0x%08lX.\n"
-                            "Load anybus_studio/unsigned_hiff/anybus_one_0.3.1.hiff on the ONE, or take the headers in\n"
+                            "Load anybus_studio/unsigned_hiff/anybus_one_0.5.1.hiff on the ONE, or take the headers in\n"
                             "config/ from the Anybus Studio run of the device's configuration.\n",
                     (unsigned long)ABO_MSGC_DeviceConfigurationId(&channel), (unsigned long)ABO_MSGC_CONFIGURATION_ID);
             reported = check;

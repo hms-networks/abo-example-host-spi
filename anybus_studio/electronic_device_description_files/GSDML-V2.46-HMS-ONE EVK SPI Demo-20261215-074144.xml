@@ -92,7 +92,6 @@
 							<ApplicationRelations StartupMode="Legacy;Advanced">
 								<TimingProperties SendClock="8 16 32 64 128" ReductionRatio="1 2 4 8 16 32 64 128 256 512"/>
 							</ApplicationRelations>
-							<MediaRedundancy SupportedRole="Client"/>
 						</InterfaceSubmoduleItem>
 						<PortSubmoduleItem
 							ID="profinet/modules/0x80010000/submodules/0x00000003"
@@ -102,8 +101,6 @@
 							TextId="profinet/modules/0x80010000/submodules/0x00000003/description/name"
 							PortDeactivationSupported="true"
 							LinkStateDiagnosisCapability="Up+Down"
-							SupportsRingportConfig="true"
-							IsDefaultRingport="true"
 							CheckMAUTypeSupported="true"
 							CheckMAUTypeDifferenceSupported="true">
 							<MAUTypeList ExtensionSupported="true">
@@ -118,8 +115,6 @@
 							TextId="profinet/modules/0x80010000/submodules/0x00000004/description/name"
 							PortDeactivationSupported="true"
 							LinkStateDiagnosisCapability="Up+Down"
-							SupportsRingportConfig="true"
-							IsDefaultRingport="true"
 							CheckMAUTypeSupported="true"
 							CheckMAUTypeDifferenceSupported="true">
 							<MAUTypeList ExtensionSupported="true">
@@ -155,10 +150,10 @@
 								<Input Consistency="All items consistency">
 									<DataItem
 										DataType="Unsigned16"
-										TextId="parameters/spi/0x0000/name"/>
+										TextId="parameters/hpar0/0x0000/name"/>
 									<DataItem
 										DataType="Unsigned16"
-										TextId="parameters/spi/0x0001/name"/>
+										TextId="parameters/hpar0/0x0001/name"/>
 								</Input>
 							</IOData>
 							<ModuleInfo>
@@ -188,10 +183,10 @@
 								<Output Consistency="All items consistency">
 									<DataItem
 										DataType="Unsigned16"
-										TextId="parameters/spi/0x0002/name"/>
+										TextId="parameters/hpar0/0x0002/name"/>
 									<DataItem
 										DataType="Unsigned16"
-										TextId="parameters/spi/0x0003/name"/>
+										TextId="parameters/hpar0/0x0003/name"/>
 								</Output>
 							</IOData>
 							<RecordDataList>
@@ -247,16 +242,16 @@
 					<Text TextId="profinet/modules/0x00000001/subslots/0x0001/description/name" Value="StatusSubslot"/>
 					<Text TextId="profinet/modules/0x00000001/submodules/0x00000001/description/name" Value="StatusSubmodule"/>
 					<Text TextId="profinet/modules/0x00000001/submodules/0x00000001/description/infoText" Value=""/>
-					<Text TextId="parameters/spi/0x0000/name" Value="Status"/>
-					<Text TextId="parameters/spi/0x0001/name" Value="Actual Speed"/>
+					<Text TextId="parameters/hpar0/0x0000/name" Value="Status"/>
+					<Text TextId="parameters/hpar0/0x0001/name" Value="Actual Speed"/>
 					<Text TextId="profinet/modules/0x00000002/description/name" Value="ControlModule"/>
 					<Text TextId="profinet/modules/0x00000002/description/infoText" Value="ControlModule"/>
 					<Text TextId="Output" Value="Output"/>
 					<Text TextId="profinet/modules/0x00000002/subslots/0x0001/description/name" Value="ControlSubslot"/>
 					<Text TextId="profinet/modules/0x00000002/submodules/0x00000001/description/name" Value="ControlSubmodule"/>
 					<Text TextId="profinet/modules/0x00000002/submodules/0x00000001/description/infoText" Value=""/>
-					<Text TextId="parameters/spi/0x0002/name" Value="Control"/>
-					<Text TextId="parameters/spi/0x0003/name" Value="Reference Speed"/>
+					<Text TextId="parameters/hpar0/0x0002/name" Value="Control"/>
+					<Text TextId="parameters/hpar0/0x0003/name" Value="Reference Speed"/>
 					<Text TextId="parameters/hpar0/0x0004/name" Value="Min Speed"/>
 					<Text TextId="parameters/hpar0/0x0005/name" Value="Max Speed"/>
 				</PrimaryLanguage>

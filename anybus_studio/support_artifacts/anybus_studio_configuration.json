@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.2",
-  "oneFirmwareVersion": "0.3.1",
+  "oneFirmwareVersion": "0.5.1",
   "deviceConfigurationVersion": "1.0.1",
   "configuration": {
     "parameters": {
@@ -64,16 +64,16 @@
           "name": "StatusDataSet",
           "dataType": "Dataset",
           "dataset": [
-            "parameters/spi/0x0000",
-            "parameters/spi/0x0001"
+            "parameters/hpar0/0x0000",
+            "parameters/hpar0/0x0001"
           ]
         },
         "0x0012": {
           "name": "ControlDataSet",
           "dataType": "Dataset",
           "dataset": [
-            "parameters/spi/0x0002",
-            "parameters/spi/0x0003"
+            "parameters/hpar0/0x0002",
+            "parameters/hpar0/0x0003"
           ]
         },
         "0x0013": {
@@ -454,6 +454,15 @@
         }
       },
       "spi": {
+        "0x0007": {
+          "name": "Active protocol",
+          "dataType": "UINT8",
+          "default": 0,
+          "min": 0,
+          "max": 2
+        }
+      },
+      "hpar0": {
         "0x0000": {
           "name": "Status",
           "dataType": "UINT16"
@@ -480,15 +489,6 @@
           },
           "default": 0
         },
-        "0x0007": {
-          "name": "Active protocol",
-          "dataType": "UINT8",
-          "default": 0,
-          "min": 0,
-          "max": 2
-        }
-      },
-      "hpar0": {
         "0x0004": {
           "name": "Min Speed",
           "dataType": "UINT16",
@@ -982,8 +982,6 @@
     "signingTool",
     "spiHeader",
     "messageChannelHeader",
-    "eds",
-    "soc",
-    "elf"
+    "eds"
   ]
 }

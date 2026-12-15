@@ -1,9 +1,9 @@
 [File]
     DescText = "SPI Demo EDS file";
-    CreateDate = 12-04-2026;
-    CreateTime = 07:33:50;
-    ModDate = 12-04-2026;
-    ModTime = 07:33:50;
+    CreateDate = 12-15-2026;
+    CreateTime = 07:41:43;
+    ModDate = 12-15-2026;
+    ModTime = 07:41:43;
     Revision = 1.1;
     1_IOC_Details_License = 0xC1BCE51C;
 

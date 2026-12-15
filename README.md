@@ -29,8 +29,8 @@ The application is an example **drive**, written for the configuration in
 
 | Folder | What it holds |
 |---|---|
-| `config/` | The headers the build includes, from Studio's `host_interface_files/`: `abo_spi_config.h` (the SPI frame), `abo_msgc_config.h` (the message channel) and `host_params.h` (the host parameters). |
-| `anybus_studio/unsigned_hiff/` | `anybus_one_0.3.1.hiff`, the configuration to install on the SoM. |
+| `config/` | The headers the build includes, from Studio's `host_interface_files/`: `abo_spi_config.h` (the SPI frame) and `abo_msgc_config.h` (the message channel). |
+| `anybus_studio/unsigned_hiff/` | `anybus_one_0.5.1.hiff`, the configuration to install on the SoM. |
 | `anybus_studio/electronic_device_description_files/` | The GSDML file for PROFINET and the EDS file for EtherNet/IP, for the PLC's engineering tool. |
 | `anybus_studio/support_artifacts/` | `anybus_studio_configuration.json`, the configuration Anybus Studio generated the rest from. |
 
@@ -69,7 +69,7 @@ For a configuration of your own, see
 |---|---|
 | Anybus ONE Engineering Unit EVK | The evaluation kit with the Anybus ONE SoM. See [About the Anybus ONE evaluation kit (EVK)](https://anybus-one.docs.hms-networks.com/en/about-anybus-one-evaluation-kit--evk-.html). |
 | MCP2210 | A Microchip USB-to-SPI bridge, e.g. the [MCP2210 Breakout Module (ADM00419)](https://www.microchip.com/en-us/development-tool/adm00419). |
-| The configuration | `anybus_studio/unsigned_hiff/anybus_one_0.3.1.hiff` installed on the SoM. See [The configuration](#the-configuration). |
+| The configuration | `anybus_studio/unsigned_hiff/anybus_one_0.5.1.hiff` installed on the SoM. See [The configuration](#the-configuration). |
 | VS Code | Extensions: **C/C++** and **CMake Tools**. VS Code offers both when you open the folder. |
 | CMake ≥ 3.21 | Ships with Visual Studio. With MSYS2 you can also install it via `pacman`. |
 | A C compiler | **Either** Visual Studio 2022 / Build Tools ("Desktop development with C++"), **or** MSYS2 UCRT64: `pacman -S mingw-w64-ucrt-x86_64-{gcc,gdb,ninja,cmake}` with `C:\msys64\ucrt64\bin` on `PATH`. |
@@ -417,7 +417,7 @@ directly. For a configuration of your own:
 
 | What you see | Likely cause |
 |---|---|
-| `Configuration ID mismatch` at start-up | The SoM runs another configuration. Install `anybus_studio/unsigned_hiff/anybus_one_0.3.1.hiff`. |
+| `Configuration ID mismatch` at start-up | The SoM runs another configuration. Install `anybus_studio/unsigned_hiff/anybus_one_0.5.1.hiff`. |
 | `Message channel up` never shows, and no network protocol runs | The ONE was not reset before Enter, or was reset less than about 3 seconds before it. Start the program again, see [Starting up](#starting-up). |
 | `open: device could not be opened` | Another program has the MCP2210 open, e.g. MCP2210 Utility. |
 | `open: device not found` | Wrong VID/PID (if it was reprogrammed: `--vid/--pid`), or not plugged in. The port retries every second. |
