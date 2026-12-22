@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21) # CMakePresets.json version 3
 
 project(one_spi_pc
         VERSION 0.1.0
-        DESCRIPTION "Anybus ONE Fast SPI host on a PC through a USB SPI master"
+        DESCRIPTION "Anybus ONE SPI host on a PC through a USB SPI master"
         LANGUAGES C)
 
 # C99 is set per target below (the driver's requirement), not globally:
@@ -46,7 +46,7 @@ else()
 endif()
 
 # ------------------------------------------------------------------------------
-# The abo-host library, a git submodule: the Fast SPI driver, and with a
+# The abo-host library, a git submodule: the SPI driver, and with a
 # message channel area in the frame also msgc, its channel and the parameter
 # server.
 # ------------------------------------------------------------------------------
