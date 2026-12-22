@@ -751,7 +751,7 @@ int main(int argc, char** argv)
       return exitCode;
    }
 
-   printf("Anybus ONE Fast SPI driver %s over %s\n", ABO_SPI_DRIVER_VERSION, Port_GetName());
+   printf("Anybus ONE SPI driver %s over %s\n", ABO_SPI_DRIVER_VERSION, Port_GetName());
    PrintConfiguration();
    printf("\n");
    fflush(stdout);

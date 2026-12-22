@@ -1,6 +1,6 @@
-# Anybus ONE Fast SPI on a PC
+# Anybus ONE SPI on a PC
 
-This project runs the HMS **Anybus ONE Fast SPI host driver** in a console
+This project runs the HMS **Anybus ONE SPI host driver** in a console
 application on a Windows PC. A Microchip **MCP2210** USB-to-SPI bridge acts as
 the SPI master.
 
@@ -13,7 +13,7 @@ the SPI master.
                                                             GND  ───────────────────────── GND
 ```
 
-HMS's host library **abo-host** (the Fast SPI driver, the message channel and
+HMS's host library **abo-host** (the SPI driver, the message channel and
 the parameter server) is included unchanged as a Git submodule in
 `lib/abo-host/`; its README describes how to use it in your own application.
 This project adds the PC around it: a port for the SPI master, which
@@ -397,7 +397,7 @@ directly. For a configuration of your own:
 
 | Path | What it is |
 |---|---|
-| `lib/abo-host/` | Git submodule with HMS's host library: the Fast SPI driver, the message channel and the parameter server. Unchanged. See its README. |
+| `lib/abo-host/` | Git submodule with HMS's host library: the SPI driver, the message channel and the parameter server. Unchanged. See its README. |
 | `config/` | The headers of the configuration the example is written for. See [The configuration](#the-configuration). |
 | `anybus_studio/` | The rest of the same Anybus Studio run: the HIFF file, the GSDML and EDS files, and the Studio configuration. |
 | `port/common/pc_port.h/.c` | What every PC port offers on top of `abo_port.h`: options, device list, readiness and transfer statistics; the port's event printer. |
